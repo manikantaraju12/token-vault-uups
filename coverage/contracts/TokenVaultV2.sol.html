@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <title>Code coverage report for contracts\TokenVaultV2.sol</title>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="../prettify.css" />
+    <link rel="stylesheet" href="../base.css" />
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style type='text/css'>
+        .coverage-summary .sorter {
+            background-image: url(../sort-arrow-sprite.png);
+        }
+    </style>
+</head>
+<body>
+<div class='wrapper'>
+  <div class='pad1'>
+    <h1>
+      <a href="../index.html">all files</a> / <a href="index.html">contracts/</a> TokenVaultV2.sol
+    </h1>
+    <div class='clearfix'>
+      <div class='fl pad1y space-right2'>
+        <span class="strong">80% </span>
+        <span class="quiet">Statements</span>
+        <span class='fraction'>24/30</span>
+      </div>
+      <div class='fl pad1y space-right2'>
+        <span class="strong">50% </span>
+        <span class="quiet">Branches</span>
+        <span class='fraction'>17/34</span>
+      </div>
+      <div class='fl pad1y space-right2'>
+        <span class="strong">72.73% </span>
+        <span class="quiet">Functions</span>
+        <span class='fraction'>8/11</span>
+      </div>
+      <div class='fl pad1y space-right2'>
+        <span class="strong">82.05% </span>
+        <span class="quiet">Lines</span>
+        <span class='fraction'>32/39</span>
+      </div>
+    </div>
+  </div>
+  <div class='status-line high'></div>
+<pre><table class="coverage">
+<tr><td class="line-count quiet">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+21
+22
+23
+24
+25
+26
+27
+28
+29
+30
+31
+32
+33
+34
+35
+36
+37
+38
+39
+40
+41
+42
+43
+44
+45
+46
+47
+48
+49
+50
+51
+52
+53
+54
+55
+56
+57
+58
+59
+60
+61
+62
+63
+64
+65
+66
+67
+68
+69
+70
+71
+72
+73
+74
+75
+76
+77
+78
+79
+80
+81
+82
+83
+84
+85
+86
+87
+88
+89
+90
+91
+92
+93
+94
+95
+96
+97
+98
+99
+100
+101
+102
+103
+104
+105
+106
+107
+108
+109
+110
+111</td><td class="line-coverage quiet"><span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">20×</span>
+<span class="cline-any cline-yes">20×</span>
+<span class="cline-any cline-yes">20×</span>
+<span class="cline-any cline-yes">20×</span>
+<span class="cline-any cline-yes">20×</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">1×</span>
+<span class="cline-any cline-yes">1×</span>
+<span class="cline-any cline-yes">1×</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">1×</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">2×</span>
+<span class="cline-any cline-yes">2×</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">2×</span>
+<span class="cline-any cline-yes">2×</span>
+<span class="cline-any cline-yes">2×</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">2×</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">4×</span>
+<span class="cline-any cline-yes">2×</span>
+<span class="cline-any cline-yes">2×</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">2×</span>
+<span class="cline-any cline-yes">2×</span>
+<span class="cline-any cline-yes">2×</span>
+<span class="cline-any cline-yes">2×</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">2×</span>
+<span class="cline-any cline-yes">2×</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">1×</span>
+<span class="cline-any cline-yes">1×</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">1×</span>
+<span class="cline-any cline-yes">1×</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">13×</span>
+<span class="cline-any cline-yes">12×</span>
+<span class="cline-any cline-yes">12×</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-yes">12×</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-no">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span>
+<span class="cline-any cline-neutral">&nbsp;</span></td><td class="text"><pre class="prettyprint lang-js">// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.23;
+&nbsp;
+import {TokenVaultV1} from "./TokenVaultV1.sol";
+import {SafeERC20Upgradeable} from "@openzeppelin/contracts-upgradeable/token/ERC20/utils/SafeERC20Upgradeable.sol";
+import {IERC20Upgradeable} from "@openzeppelin/contracts-upgradeable/token/ERC20/IERC20Upgradeable.sol";
+&nbsp;
+/// @title TokenVault V2 - adds yield accrual and pausing.
+contract TokenVaultV2 is TokenVaultV1 {
+    using SafeERC20Upgradeable for IERC20Upgradeable;
+    uint256 private yieldRate; // basis points annualized
+    mapping(address =&gt; uint256) private lastClaimTime;
+    bool private depositsPaused;
+&nbsp;
+    event YieldClaimed(address indexed user, uint256 yieldAmount);
+    event YieldRateUpdated(uint256 newRate);
+    event DepositsPaused(address indexed caller);
+    event DepositsUnpaused(address indexed caller);
+&nbsp;
+    /// @notice Reinitializer for V2 features.
+    /// @param _yieldRate initial yield rate in basis points.
+    /// @custom:oz-upgrades-validate-as-initializer
+    function initializeV2(uint256 _yieldRate) external <span class="missing-if-branch" title="else path not taken" >E</span>reinitializer(2) {
+        __ReentrancyGuard_init();
+        <span class="missing-if-branch" title="else path not taken" >E</span>require(_yieldRate &lt;= 10000, "TokenVault: yield too high");
+        yieldRate = _yieldRate;
+        depositsPaused = false;
+        emit YieldRateUpdated(_yieldRate);
+    }
+&nbsp;
+    /// @notice Set the annualized yield rate (bps).
+    function setYieldRate(uint256 _yieldRate) external onlyRole(DEFAULT_ADMIN_ROLE) {
+        <span class="missing-if-branch" title="else path not taken" >E</span>require(_yieldRate &lt;= 10000, "TokenVault: yield too high");
+        yieldRate = _yieldRate;
+        emit YieldRateUpdated(_yieldRate);
+    }
+&nbsp;
+    /// @notice Current yield rate in basis points.
+    function getYieldRate() external view returns (uint256) {
+        return yieldRate;
+    }
+&nbsp;
+    /// @notice Computes claimable yield for a user without state changes.
+    function getUserYield(address user) public view returns (uint256) {
+        uint256 last = lastClaimTime[user];
+        <span class="missing-if-branch" title="if path not taken" >I</span>if (last == 0 || yieldRate == 0) {
+<span class="cstat-no" title="statement not covered" >            return 0;</span>
+        }
+        uint256 elapsed = block.timestamp - last;
+        uint256 principal = balances[user];
+        <span class="missing-if-branch" title="if path not taken" >I</span>if (principal == 0) {
+<span class="cstat-no" title="statement not covered" >            return 0;</span>
+        }
+        return (principal * yieldRate * elapsed) / (365 days * 10000);
+    }
+&nbsp;
+    /// @notice Claims accrued yield, transferring tokens to caller.
+    function claimYield() external <span class="missing-if-branch" title="else path not taken" >E</span>nonReentrant returns (uint256) {
+        if (lastClaimTime[msg.sender] == 0) {
+            lastClaimTime[msg.sender] = block.timestamp;
+            return 0;
+        }
+        uint256 amount = getUserYield(msg.sender);
+        lastClaimTime[msg.sender] = block.timestamp;
+        <span class="missing-if-branch" title="else path not taken" >E</span>if (amount &gt; 0) {
+            token.safeTransfer(msg.sender, amount);
+        }
+        emit YieldClaimed(msg.sender, amount);
+        return amount;
+    }
+&nbsp;
+    /// @notice Pause deposits.
+    function pauseDeposits() external <span class="missing-if-branch" title="else path not taken" >E</span>onlyRole(PAUSER_ROLE) {
+        depositsPaused = true;
+        emit DepositsPaused(msg.sender);
+    }
+&nbsp;
+    /// @notice Unpause deposits.
+    function unpauseDeposits() external <span class="missing-if-branch" title="else path not taken" >E</span>onlyRole(PAUSER_ROLE) {
+        depositsPaused = false;
+        emit DepositsUnpaused(msg.sender);
+    }
+&nbsp;
+    /// @notice Returns whether deposits are paused.
+<span class="fstat-no" title="function not covered" >    function isDepositsPaused() external view returns (bool) {</span>
+<span class="cstat-no" title="statement not covered" >        return depositsPaused;</span>
+    }
+&nbsp;
+    function deposit(uint256 amount) public virtual override <span class="missing-if-branch" title="else path not taken" >E</span>nonReentrant {
+        require(!depositsPaused, "TokenVault: deposits paused");
+        <span class="missing-if-branch" title="else path not taken" >E</span>if (lastClaimTime[msg.sender] == 0) {
+            lastClaimTime[msg.sender] = block.timestamp;
+        }
+        _depositInternal(amount);
+    }
+&nbsp;
+<span class="fstat-no" title="function not covered" >    function withdraw(uint256 amount) public virtual override nonReentrant {</span>
+<span class="cstat-no" title="statement not covered" >        if (lastClaimTime[msg.sender] == 0) {</span>
+            lastClaimTime[msg.sender] = block.timestamp;
+        }
+<span class="cstat-no" title="statement not covered" >        _withdrawInternal(msg.sender, amount)</span>;
+    }
+&nbsp;
+    /// @notice Implementation version label.
+<span class="fstat-no" title="function not covered" >    function getImplementationVersion() external pure virtual override returns (string memory) {</span>
+<span class="cstat-no" title="statement not covered" >        return "V2";</span>
+    }
+&nbsp;
+    uint256[42] private __gap;
+}
+&nbsp;</pre></td></tr>
+</table></pre>
+<div class='push'></div><!-- for sticky footer -->
+</div><!-- /wrapper -->
+<div class='footer quiet pad2 space-top1 center small'>
+  Code coverage
+  generated by <a href="http://istanbul-js.org/" target="_blank">istanbul</a> at Mon Jan 05 2026 22:40:00 GMT+0530 (India Standard Time)
+</div>
+</div>
+<script src="../prettify.js"></script>
+<script>
+window.onload = function () {
+        if (typeof prettyPrint === 'function') {
+            prettyPrint();
+        }
+};
+</script>
+<script src="../sorter.js"></script>
+</body>
+</html>
